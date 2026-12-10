@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f6f7f2">
+    <meta name="description" content="A gentle, private fasting and wellness tracker.">
+    <title>Fast Fit — your rhythm, your pace</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Fast Fit home">
+        <span class="brand-mark" aria-hidden="true">f</span>
+        <span>fast<span class="brand-light">fit</span></span>
+      </a>
+      <div class="topbar-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <span id="themeIcon" aria-hidden="true">☾</span>
+          <span class="theme-toggle-label" id="themeToggleLabel">Dark mode</span>
+        </button>
+        <span class="privacy-note"><span class="privacy-dot" aria-hidden="true"></span><span class="privacy-long">Your data stays on this device</span><span class="privacy-short">Local data</span></span>
+      </div>
+    </header>
+
+    <main id="main" class="page-shell">
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">A GENTLER WAY TO BUILD A ROUTINE</p>
+          <h1 id="page-title">Your rhythm,<br><span>your pace.</span></h1>
+          <p class="intro-copy">A little structure for your day, with room to listen to what your body needs.</p>
+        </div>
+        <div class="date-chip">
+          <span class="date-icon" aria-hidden="true">✳</span>
+          <span id="todayLabel">Today</span>
+        </div>
+      </section>
+
+      <section class="status-card" id="statusCard" aria-labelledby="statusTitle">
+        <div class="status-topline">
+          <span class="status-pill" id="phaseBadge"><span class="status-dot"></span>Loading your day</span>
+          <span class="status-caption" id="statusCaption">YOUR CURRENT WINDOW</span>
+        </div>
+        <div class="status-content">
+          <div class="status-main">
+            <h2 id="statusTitle">Let’s find your rhythm</h2>
+            <p id="statusDescription">Set a schedule that feels right for you.</p>
+            <p class="next-event"><span class="next-event-icon" aria-hidden="true">↗</span><span id="nextEventText">Choose your schedule below</span></p>
+          </div>
+          <div class="timer-wrap" aria-live="polite">
+            <span class="timer-label" id="timerLabel">TIME IN THIS WINDOW</span>
+            <span class="timer" id="elapsedTime">00:00:00</span>
+            <span class="timer-subtext" id="timerSubtext">Updates while this page is open</span>
+          </div>
+        </div>
+        <div class="status-actions">
+          <button class="button button-light" id="startFastButton" type="button" hidden>Start a fast now <span aria-hidden="true">→</span></button>
+          <button class="button button-light" id="endFastButton" type="button" hidden>Finish &amp; log fast <span aria-hidden="true">✓</span></button>
+          <span class="action-hint" id="actionHint">Your schedule is a guide, not a rule.</span>
+        </div>
+      </section>
+
+      <div class="main-grid">
+        <div class="primary-column">
+          <section class="panel schedule-panel" aria-labelledby="scheduleTitle">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">MAKE IT YOURS</p>
+                <h2 id="scheduleTitle">Your daily rhythm</h2>
+              </div>
+              <span class="section-icon icon-mint" aria-hidden="true">◷</span>
+            </div>
+            <p class="panel-description">Choose when your fasting window begins and when your eating window begins. There’s no one-size-fits-all schedule.</p>
+            <form id="scheduleForm" class="schedule-form">
+              <label class="time-field">
+                <span>Fasting begins</span>
+                <span class="input-wrap"><input id="fastStartInput" type="time" required><span aria-hidden="true">◷</span></span>
+              </label>
+              <span class="schedule-arrow" aria-hidden="true">→</span>
+              <label class="time-field">
+                <span>Eating window begins</span>
+                <span class="input-wrap"><input id="eatingStartInput" type="time" required><span aria-hidden="true">◷</span></span>
+              </label>
+              <button class="button button-dark" type="submit">Save schedule</button>
+            </form>
+            <p class="form-message" id="scheduleMessage" role="status"></p>
+            <div class="reminder-row">
+              <div class="reminder-copy">
+                <span class="reminder-icon" aria-hidden="true">♧</span>
+                <span><strong>Gentle reminders</strong><small id="reminderDescription">Get a nudge at the start and end of your window.</small></span>
+              </div>
+              <button class="button button-outline" id="reminderButton" type="button">Enable reminders</button>
+            </div>
+            <p class="reminder-note" id="reminderStatus" role="status">Reminders only work while this page is open in a supported browser.</p>
+          </section>
+
+          <section class="panel history-panel" aria-labelledby="historyTitle">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">YOUR JOURNEY</p>
+                <h2 id="historyTitle">Recent fasts</h2>
+              </div>
+              <span class="section-icon icon-peach" aria-hidden="true">↗</span>
+            </div>
+            <p class="panel-description">Your completed check-ins, saved just for you.</p>
+            <div class="history-list" id="fastHistory">
+              <p class="empty-state">Your logged fasts will appear here. There’s no need to have a perfect streak.</p>
+            </div>
+          </section>
+        </div>
+
+        <aside class="side-column">
+          <section class="panel weight-panel" aria-labelledby="weightTitle">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">OPTIONAL CHECK-IN</p>
+                <h2 id="weightTitle">Weight notes</h2>
+              </div>
+              <span class="section-icon icon-lilac" aria-hidden="true">⌁</span>
+            </div>
+            <p class="panel-description">Track if it’s useful to you. Day-to-day changes are normal; this is just information, not a score.</p>
+            <form id="weightForm" class="weight-form">
+              <label for="weightInput">Weight <span class="unit-label">(kg)</span></label>
+              <div class="weight-entry-row">
+                <input id="weightInput" type="number" min="1" max="500" step="0.1" inputmode="decimal" placeholder="e.g. 68.5" required>
+                <button class="button button-dark" type="submit">Add entry</button>
+              </div>
+              <label class="date-label" for="weightDateInput">Date</label>
+              <input id="weightDateInput" class="date-input" type="date" required>
+              <p class="form-message" id="weightMessage" role="status"></p>
+            </form>
+            <div class="chart-heading">
+              <strong>Recent entries</strong>
+              <span id="weightTrend">No entries yet</span>
+            </div>
+            <div class="chart-wrap" id="weightChart">
+              <p class="empty-state chart-empty">Add a check-in to see your trend.</p>
+            </div>
+            <ol class="weight-list" id="weightHistory" aria-label="Recent weight entries"></ol>
+          </section>
+        </aside>
+      </div>
+
+      <section class="ideas-section" aria-labelledby="ideasTitle">
+        <div class="ideas-heading">
+          <div>
+            <p class="eyebrow">SMALL, STEADY IDEAS</p>
+            <h2 id="ideasTitle">Nourish &amp; move gently</h2>
+          </div>
+          <p>Simple inspiration for your eating window and everyday movement.</p>
+        </div>
+        <div class="ideas-grid">
+          <article class="idea-card food-card">
+            <span class="idea-icon" aria-hidden="true">✿</span>
+            <h3>Easy ways to nourish</h3>
+            <ul>
+              <li>Build a satisfying plate with foods you enjoy.</li>
+              <li>Try adding a source of protein, colorful produce, and a filling grain.</li>
+              <li>Keep water nearby and eat at a pace that feels comfortable.</li>
+            </ul>
+            <p>There are many ways to eat well—these are ideas, not rules.</p>
+          </article>
+          <article class="idea-card movement-card">
+            <span class="idea-icon" aria-hidden="true">↗</span>
+            <h3>Light movement, your way</h3>
+            <ul>
+              <li>Take an easy 5-minute walk or stretch break.</li>
+              <li>Try gentle shoulder rolls or seated leg extensions.</li>
+              <li>Pause, rest, or stop whenever you need to.</li>
+            </ul>
+            <p>Keep it comfortable and beginner-friendly; no equipment needed.</p>
+          </article>
+        </div>
+      </section>
+
+      <aside class="safety-note" aria-labelledby="safetyTitle">
+        <span class="safety-icon" aria-hidden="true">!</span>
+        <div>
+          <h2 id="safetyTitle">A note on your wellbeing</h2>
+          <p>Fasting may not be suitable for everyone, including people who are pregnant or breastfeeding, under 18, have a history of disordered eating or a relevant health condition, or take medication affected by food. Please check with a qualified clinician before fasting. Stop and seek appropriate help if you feel unwell. Fast Fit is a general wellness tracker, not medical advice.</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <a class="brand footer-brand" href="#" aria-label="Fast Fit home"><span class="brand-mark" aria-hidden="true">f</span><span>fast<span class="brand-light">fit</span></span></a>
+      <span>Made for your pace. Your information stays in this browser.</span>
+    </footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
